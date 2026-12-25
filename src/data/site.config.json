@@ -1,0 +1,83 @@
+{
+  "siteUrl": "https://zariasuyaspot.com",
+  "name": "Zaria Suya Spot Ltd",
+  "shortName": "Zaria Suya",
+  "legalName": "Zaria Suya Spot Ltd",
+  "email": "zariasuyaspotltd@gmail.com",
+  "phoneCall": "08146051704",
+  "phoneWhatsApp": "2348146051704",
+  "whatsappMessage": "Hello Zaria Suya Spot Ltd, I would like to order: ",
+  "locations": {
+    "current": {
+      "street": "5a Zaria-Sokoto Road",
+      "locality": "Zaria",
+      "region": "Kaduna",
+      "country": "NG",
+      "lat": 11.1443759,
+      "lng": 7.6756896,
+      "placeId": null,
+      "verified": true,
+      "hours": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "opens": "18:00",
+          "closes": "00:00"
+        }
+      ],
+      "label": "Main location",
+      "addressLine": "No. 5A, Opposite Aifass Motel, Sokoto Road, MTD, Zaria.",
+      "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3776.961105179252!2d7.670818678123172!3d11.144381124031494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x11b2842297b1607d%3A0x221a03c7e1529fe1!2sZaria%20Suya%20Spot!5e1!3m2!1sen!2sng!4v1797851065003!5m2!1sen!2sng"
+    },
+    "branch": {
+      "label": "Branch location",
+      "addressLine": "By ITN Mosque, close to Daula Restaurant, Zango, Sabon Gari, Zaria.",
+      "street": "By ITN Mosque, close to Daula Restaurant, Zango",
+      "locality": "Sabon Gari, Zaria",
+      "region": "Kaduna",
+      "country": "NG",
+      "lat": null,
+      "lng": null,
+      "verified": false
+    }
+  },
+  "social": {
+    "instagram": null,
+    "facebook": null,
+    "tiktok": null
+  },
+  "links": {
+    "googleReview": "https://g.page/r/CeGfUuHHAxoiEBE/review",
+    "credit": "https://sonmalan.github.io/start/"
+  },
+  "form": {
+    "enabled": true,
+    "endpoint": "xbgyzbnd",
+    "subject": "Website enquiry",
+    "redirect": null
+  },
+  "reviews": [],
+  "flags": {
+    "preferredSources": false,
+    "analytics": false
+  },
+  "hero": {
+    "holdSeconds": 8,
+    "fadeSeconds": 1.2
+  },
+  "build": {
+    "year": 2026
+  },
+  "rcNumber": "1391865",
+  "seo": {
+    "googleVerification": "",
+    "bingVerification": ""
+  }
+}

@@ -1,0 +1,127 @@
+/* Zaria Suya Spot Ltd: design tokens.
+   Single source of truth for colour, type, spacing, radius, motion and sizing.
+   Design tokens only. No layout or component rules live in this file.
+   Values sampled and verified on 11 December 2026. See docs/15-design-system.md. */
+
+@layer tokens {
+  :root {
+    /* Colour: brand and neutrals */
+    --color-navy: #142261;          /* sampled from the supplied logo */
+    --color-navy-deep: #0E1948;     /* derived from navy, hue 229 */
+    --color-yellow: #EED407;        /* sampled from the supplied logo */
+    --color-ash: #E8E9ED;
+    --color-white: #FFFFFF;
+    --color-muted: #5C627A;
+    /* Colour: state */
+    --color-success: #1E7B34;
+    --color-warning: #8A5A00;
+    --color-danger: #B3261E;
+
+    /* Colour: roles */
+    --color-primary: var(--color-navy);
+    --color-secondary: var(--color-yellow);
+    --color-neutral: var(--color-ash);
+    --color-background: var(--color-white);
+    --color-surface: var(--color-ash);
+    --color-surface-dark: var(--color-navy);
+    --color-surface-footer: var(--color-navy-deep);
+    --color-text: var(--color-navy);
+    --color-text-on-dark: var(--color-white);
+    --color-focus-on-light: var(--color-navy);
+    --color-focus-on-dark: var(--color-white);
+    --overlay-hero: linear-gradient(to top, rgb(14 25 72 / 84%) 0%, rgb(14 25 72 / 62%) 42%, rgb(14 25 72 / 30%) 100%);   /* navy scrim, darker where the text sits. Tuned on the supplied photographs, see docs/19 */
+    --overlay-header: linear-gradient(to bottom, rgb(14 25 72 / 78%) 0%, rgb(14 25 72 / 40%) 60%, rgb(14 25 72 / 0%) 100%);
+    --line-on-dark: rgb(255 255 255 / 16%);
+    --dot-track: rgb(255 255 255 / 40%);
+    --live-open: rgb(43 214 108);
+    --live-closed: rgb(255 92 92);
+    --scrim: rgb(14 25 72 / 94%);
+    --line-on-yellow: rgb(20 34 97 / 28%);
+    --line-on-light: rgb(20 34 97 / 18%);
+
+    /* Type families */
+    --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;   /* weight 800, width 85 */
+    --font-text: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    /* Type scale: master prompt sizes, desktop tier (48em and up) */
+    --text-hero: clamp(3.5rem, 13vw, 9.5rem);   /* 56 to 152 px. The one exception. */
+    --text-h1: 56px;
+    --text-h2: 40px;
+    --text-h3: 28px;
+    --text-h4: 22px;
+    --text-h5: 18px;
+    --text-body-large: 20px;
+    --text-body: 18px;
+    --text-small: 16px;
+    --text-caption: 14px;
+    --text-button: 18px;
+    --leading-hero: 1.04;
+    --leading-h1: 1.1;
+    --leading-h2: 1.15;
+    --leading-h3: 1.2;
+    --leading-h4: 1.3;
+    --leading-text: 1.6;
+    --leading-small: 1.5;
+    --tracking-display: -0.02em;
+    --measure: 36rem;
+
+    /* Spacing: approved 8-point values only */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+    --space-8: 64px;
+    --space-10: 80px;
+    --space-12: 96px;
+    --space-16: 128px;
+    --gutter: 24px;
+    --section-pad: 80px;
+    --container-max: 1440px;
+
+    /* Radius */
+    --radius-control: 6px;   /* buttons and inputs */
+    --radius-image: 10px;
+
+    /* Sizing and borders */
+    --size-target: 44px;
+    --size-control: 56px;
+    --border-control: 2px;
+    --focus-ring: 3px;
+    --focus-offset: 3px;
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-base: 300ms;
+    --duration-slow: 600ms;
+    --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --hero-hold: 7s;
+    --hero-fade: 1.2s;
+    --hero-zoom: 1.2;
+    --reveal-distance: 16px;
+    --reveal-stagger: 60ms;
+  }
+
+  /* Breakpoints, mobile first, in em so they follow the visitor's font size.
+     CSS variables cannot be used inside media queries, so these are fixed values.
+     xs under 22.5em | s 22.5em | m 30em | l 40em | xl 48em | xl2 56.25em | 2xl 75em | 3xl 90em | 4xl 120em | 5xl 160em */
+
+  @media (min-width: 22.5em) { :root { --gutter: 24px; } }
+  @media (max-width: 22.49em) { :root { --gutter: 16px; } }
+  @media (min-width: 40em)   { :root { --gutter: 40px; --section-pad: 96px; } }
+  @media (min-width: 75em)   { :root { --gutter: 64px; --section-pad: 128px; } }
+
+  /* Mobile type tier: below 48em the sizes step down. Body, small and caption never drop below the master values. */
+  @media (max-width: 47.99em) {
+    :root {
+      --text-h1: 40px;
+      --text-h2: 32px;
+      --text-h3: 24px;
+      --text-h4: 20px;
+      --text-body-large: 18px;
+    }
+  }
+  @media (max-width: 22.49em) { :root { --text-button: 16px; } }
+}

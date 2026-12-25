@@ -1,0 +1,199 @@
+{
+  "_note": "Photographs supplied by the owner (Images.zip, 20 December 2026) and the tea photograph supplied by Usman (products/Tea.png, 236x353 px). Files in src/media/supplied keep their original names. enhanced = cleaned and enlarged copy made by scripts/enhance.py. crop = fraction of the source kept before any other cropping. focal = point the crop is centred on.",
+  "hero": [
+    {
+      "id": "hero-1",
+      "src": "supplied/Hero_ken burn.jpeg",
+      "alt": "",
+      "focal": {
+        "x": 0.42,
+        "y": 0.42
+      },
+      "enhanced": "enhanced/hero-1.jpg"
+    },
+    {
+      "id": "hero-2",
+      "src": "supplied/Hero_ken burn1.jpeg",
+      "alt": "",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "enhanced": "enhanced/hero-2.jpg",
+      "soft": true
+    },
+    {
+      "id": "hero-3",
+      "src": "supplied/Hero_ken burn4.jpeg",
+      "alt": "",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "landscapeFocal": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "enhanced": "enhanced/hero-3.jpg"
+    },
+    {
+      "id": "hero-4",
+      "src": "supplied/Hero_ken burn3.jpeg",
+      "alt": "",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "landscapeFocal": {
+        "x": 0.4,
+        "y": 0.3
+      },
+      "enhanced": "enhanced/hero-4.jpg"
+    }
+  ],
+  "menu": [
+    {
+      "id": "menu-steak-suya",
+      "src": "supplied/products/Beef Suya.jpeg",
+      "alt": "Sliced spiced beef suya with red onion and cucumber.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "menu-liver-kidney-suya",
+      "src": "supplied/products/Liver Suya.jpeg",
+      "alt": "Liver and kidney suya on skewers with onion rings, cucumber and tomato.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.55
+      }
+    },
+    {
+      "id": "menu-kilishi",
+      "src": "supplied/products/WhatsApp Image 2026-12-14 at 12.40.43 AM.jpeg",
+      "alt": "Thin sheets of spiced, dried kilishi laid on newspaper.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "menu-dambun-nama",
+      "src": "supplied/products/WhatsApp Image 2026-12-14 at 12.40.42 AM.jpeg",
+      "crop": {
+        "x": 0,
+        "y": 0.19,
+        "w": 1,
+        "h": 0.75
+      },
+      "alt": "A bowl of dambun nama, finely shredded spiced meat.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.55
+      }
+    },
+    {
+      "id": "menu-grilled-fish",
+      "src": "supplied/products/Grilled Fish.jpeg",
+      "alt": "Grilled fish in foil with fries, tomato, onion and cucumber.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "menu-local-chicken",
+      "src": "supplied/products/Local chicken.jpeg",
+      "alt": "Grilled local chicken pieces on the grill.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "menu-grilled-chicken",
+      "src": "supplied/products/Agric chicken.jpeg",
+      "alt": "A whole chicken turned with tongs over open flames.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "menu-tea",
+      "src": "supplied/products/Tea.png",
+      "enhance": true,
+      "enhanceTarget": 900,
+      "enhanced": "enhanced/menu-tea.jpg",
+      "alt": "A cup of hot tea with a creamy froth, in a red and white cup on a saucer.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gallery-1",
+      "src": "supplied/products/9.jpeg",
+      "alt": "Spiced grilled meat served in foil with onions and lettuce.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "gallery-2",
+      "src": "supplied/products/7.jpeg",
+      "alt": "Whole chickens charred on a charcoal grill.",
+      "focal": {
+        "x": 0.45,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "gallery-3",
+      "src": "supplied/products/8.jpeg",
+      "enhanced": "enhanced/gallery-2.jpg",
+      "alt": "Rows of spiced chickens grilling over hot coals.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "gallery-4",
+      "src": "supplied/Hero_ken burn3.jpeg",
+      "enhanced": "enhanced/hero-4.jpg",
+      "alt": "The outdoor seating area at Zaria Suya Spot, with tables and chairs among low hedges.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.45
+      }
+    },
+    {
+      "id": "gallery-5",
+      "src": "supplied/Hero_ken burn.jpeg",
+      "enhanced": "enhanced/hero-1.jpg",
+      "alt": "The open grill at Zaria Suya Spot, with meat roasting over a live fire.",
+      "focal": {
+        "x": 0.42,
+        "y": 0.42
+      }
+    }
+  ],
+  "side": [
+    {
+      "id": "side-1",
+      "src": "supplied/Hero_ken burn4.jpeg",
+      "enhanced": "enhanced/hero-3.jpg",
+      "alt": "The shop and its lit signboard beside the road at night.",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ]
+}

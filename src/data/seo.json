@@ -1,0 +1,37 @@
+{
+  "_note": "Search intent coverage and URL variants. Patterns are regular expressions (PCRE and JavaScript compatible). They are used by the build (.htaccess redirects, llms.txt), by the dev server and by scripts/check.mjs.",
+  "intents": [
+    { "id": "brand", "zone": "head", "pattern": "zaria\\s+suya(\\s+spot)?(\\s+ltd)?", "queries": ["zaria suya spot", "zaria suya spot ltd", "zaria suya"] },
+    { "id": "suya-in-zaria", "zone": "head", "pattern": "suya.{0,24}zaria|zaria.{0,24}suya", "queries": ["suya in zaria", "best suya in zaria", "suya spot zaria", "suya near me zaria"] },
+    { "id": "restaurant", "zone": "head", "pattern": "\\brestaurant\\b", "queries": ["restaurant in zaria", "restaurants on sokoto road zaria", "suya restaurant kaduna state"] },
+    { "id": "kilishi", "zone": "body", "pattern": "kil(i|ic|is)?(sh|ch)i", "queries": ["kilishi in zaria", "kilichi zaria", "buy kilishi zaria"] },
+    { "id": "dambun-nama", "zone": "body", "pattern": "dambu(n)?[\\s-]*nama|meat\\s+floss", "queries": ["dambun nama zaria", "dambu nama", "meat floss zaria"] },
+    { "id": "grilled-chicken", "zone": "body", "pattern": "grilled\\s+chicken", "queries": ["grilled chicken zaria", "local chicken zaria"] },
+    { "id": "grilled-fish", "zone": "body", "pattern": "grilled\\s+fish", "queries": ["grilled fish zaria"] },
+    { "id": "liver-kidney", "zone": "body", "pattern": "liver\\s+and\\s+kidney", "queries": ["liver and kidney suya", "kidney suya zaria"] },
+    { "id": "price", "zone": "body", "pattern": "\\u20A6\\s?1,000\\s+per\\s+stick", "queries": ["suya price in zaria", "how much is suya in zaria"] },
+    { "id": "hours", "zone": "body", "pattern": "6\\s?pm\\s+to\\s+midnight", "queries": ["suya spot open now zaria", "zaria suya spot opening hours"] },
+    { "id": "address-main", "zone": "body", "pattern": "sokoto\\s+road", "queries": ["suya on sokoto road zaria", "aifass motel zaria"] },
+    { "id": "aifass", "zone": "body", "pattern": "aifass\\s+motel", "queries": ["opposite aifass motel", "mtd zaria restaurant"] },
+    { "id": "address-branch", "zone": "body", "pattern": "zango.{0,40}sabon\\s+gari|sabon\\s+gari.{0,40}zaria", "queries": ["suya in sabon gari zaria", "suya zango zaria", "daula restaurant zango"] },
+    { "id": "itn-mosque", "zone": "body", "pattern": "itn\\s+mosque", "queries": ["itn mosque zango"] },
+    { "id": "order", "zone": "body", "pattern": "order.{0,20}whatsapp|whatsapp.{0,20}order", "queries": ["order suya on whatsapp zaria"] },
+    { "id": "tea", "zone": "body", "pattern": "\\btea\\b", "queries": ["fresh leaf tea zaria"] },
+    { "id": "state", "zone": "body", "pattern": "kaduna\\s+state", "queries": ["suya kaduna state"] },
+    { "id": "registration", "zone": "body", "pattern": "rc\\s+no\\.?\\s*1391865", "queries": ["zaria suya spot rc number", "rc 1391865"] }
+  ],
+  "redirects": [
+    { "pattern": "^(menu|menus|our-menu|food|food-menu|prices?|price-list)/?$", "to": "/#menu" },
+    { "pattern": "^(suya|beef-suya|steak-suya|liver-suya|kidney-suya|liver-and-kidney-suya|suya-in-zaria|suya-zaria|zaria-suya)/?$", "to": "/#menu-suya" },
+    { "pattern": "^(kil(i|ic)?(sh|ch)i|dambu(n)?-?nama|meat-floss|dried-meat|kebab)/?$", "to": "/#menu-dried" },
+    { "pattern": "^(grills?|grilled|grilled-chicken|grilled-fish|local-chicken|chicken|fish)/?$", "to": "/#menu-grills" },
+    { "pattern": "^(tea|drinks?|beverages?)/?$", "to": "/#menu-drinks" },
+    { "pattern": "^(contact|contact-us|contacts|location|locations|find-us|directions|map|address|branch|branches|visit|visit-us|opening-hours|hours|open)/?$", "to": "/#visit" },
+    { "pattern": "^(order|order-now|order-online|whatsapp|book|booking|delivery)/?$", "to": "/#menu" },
+    { "pattern": "^(enquiry|enquiries|enquire|inquiry|inquiries|feedback|message)/?$", "to": "/#enquiry" },
+    { "pattern": "^(gallery|photos?|pictures?|images?)/?$", "to": "/#gallery" },
+    { "pattern": "^(faqs?|questions)/?$", "to": "/#faq" },
+    { "pattern": "^(privacy-policy|privacy-notice|terms|terms-and-conditions|terms-of-use)/?$", "to": "/privacy/" },
+    { "pattern": "^(index\\.html?|home|home\\.html?|default\\.html?|about|about-us|zaria-suya(-spot)?(-ltd)?)/?$", "to": "/" }
+  ]
+}

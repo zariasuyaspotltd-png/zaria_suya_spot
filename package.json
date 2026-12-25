@@ -1,0 +1,29 @@
+{
+  "name": "zaria-suya-spot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static website for Zaria Suya Spot Ltd, built by Sonmalan Technologies",
+  "type": "module",
+  "scripts": {
+    "media": "node scripts/media.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build:staging": "node scripts/build.mjs --env=staging && node scripts/build.mjs --env=local",
+    "build": "node scripts/build.mjs --env=production",
+    "check": "node scripts/check.mjs",
+    "check:production": "node scripts/check.mjs --env=production",
+    "test": "node --test tests/js/*.test.mjs",
+    "docs": "python3 tests/doc_checks.py && python3 tests/ds_checks.py && python3 tests/ux_checks.py && python3 tests/copy_checks.py",
+    "browser": "python3 tests/browser/sweep.py",
+    "verify": "npm run build:staging && npm run check && npm test && npm run docs",
+    "build:local": "node scripts/build.mjs --env=local",
+    "enhance": "python3 scripts/enhance.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.0.0",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

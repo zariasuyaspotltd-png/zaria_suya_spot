@@ -1,0 +1,8 @@
+/* TEAM */
+Website built by: Sonmalan Technologies
+Site: https://sonmalan.github.io/start/
+
+/* SITE */
+Business: Zaria Suya Spot Ltd (RC No. 1391865)
+Standards: HTML5, CSS3, JavaScript, WCAG 2.2 AA, schema.org
+Last update: 2026-12-25

@@ -1,0 +1,18 @@
+ZARIA SUYA SPOT LTD WEBSITE
+
+TO SEE THE WEBSITE
+Double-click  index.html  in this folder (the same folder as this note).
+It opens in your browser with no server and no install. Do not open dist/index.html:
+the dist folder is only for uploading to a web host and will look broken when opened by double-click.
+
+THE FOLDERS
+  index.html and preview/   the site, ready to open on your computer
+  dist/                     the staging build for uploading to Hostinger (see docs/20-deploy-and-launch.md)
+  src/ docs/ scripts/       source, documents and build tools
+
+AFTER YOU CHANGE ANYTHING (needs Node 20 or newer, run once: npm install)
+  npm run build:local       refreshes index.html and preview/
+  npm run verify            builds, checks and tests everything
+
+STILL TO COME FROM YOU: real photographs, the address, the Formspree form ID, the domain.
+Photos are placeholders marked "Placeholder" until then.

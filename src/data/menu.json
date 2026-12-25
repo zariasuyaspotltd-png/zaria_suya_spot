@@ -1,0 +1,98 @@
+{
+  "currency": "NGN",
+  "groups": [
+    {
+      "id": "suya",
+      "title": "Suya",
+      "items": [
+        {
+          "name": "Steak Suya",
+          "description": "Special beef",
+          "prices": [
+            1000
+          ],
+          "unit": "per stick",
+          "image": "menu-steak-suya"
+        },
+        {
+          "name": "Liver and Kidney Suya",
+          "prices": [
+            1000
+          ],
+          "unit": "per stick",
+          "image": "menu-liver-kidney-suya"
+        }
+      ]
+    },
+    {
+      "id": "dried",
+      "title": "Kilishi and Dambun Nama",
+      "items": [
+        {
+          "name": "Kilishi",
+          "description": "Kebab",
+          "priceRange": {
+            "from": 5000,
+            "to": 20000
+          },
+          "unit": "per pack",
+          "image": "menu-kilishi"
+        },
+        {
+          "name": "Dambun Nama",
+          "description": "Meat floss",
+          "priceRange": {
+            "from": 1000,
+            "to": 20000
+          },
+          "unit": "per pack",
+          "image": "menu-dambun-nama"
+        }
+      ]
+    },
+    {
+      "id": "grills",
+      "title": "Grills",
+      "items": [
+        {
+          "name": "Grilled Fish",
+          "description": "Specially mixed with fried potatoes",
+          "prices": [
+            6000
+          ],
+          "image": "menu-grilled-fish"
+        },
+        {
+          "name": "Local Chicken",
+          "description": "Vegetables included",
+          "prices": [
+            5000
+          ],
+          "image": "menu-local-chicken"
+        },
+        {
+          "name": "Grilled Chicken",
+          "description": "Vegetables included",
+          "prices": [
+            7000
+          ],
+          "image": "menu-grilled-chicken"
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": "Drinks",
+      "items": [
+        {
+          "name": "Tea",
+          "description": "Made from fresh leaves, preferably served hot",
+          "prices": [
+            1000
+          ],
+          "image": "menu-tea"
+        }
+      ]
+    }
+  ]
+}
