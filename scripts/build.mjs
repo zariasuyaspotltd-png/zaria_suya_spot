@@ -169,6 +169,7 @@ const ogAlt = (deck.other['og:image:alt'].match(/Pattern: "([^"]+)"/) || [])[1];
 if (!ogAlt) throw new Error('og:image:alt pattern not found in the copy deck.');
 const robotsIndex = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const heroFirst = media.hero[0];
+const sharingImage = `${SITE}/og-image.jpg`;
 
 function head({ title, description, path: p, index, preload }) {
   const canonical = p === null ? null : SITE + p;
@@ -193,8 +194,8 @@ function head({ title, description, path: p, index, preload }) {
     `<meta property="og:description" content="${esc(typo(description))}">`,
     canonical ? `<meta property="og:url" content="${canonical}">` : '',
     '<meta property="og:locale" content="en_GB">',
-    `<meta property="og:image" content="${SITE}/og-image.jpg">`,
-    `<meta property="og:image:secure_url" content="${SITE.replace(/^http:/, 'https:')}/og-image.jpg">`,
+    `<meta property="og:image" content="${sharingImage}">`,
+    `<meta property="og:image:secure_url" content="${sharingImage.replace(/^http:/, 'https:')}">`,
     '<meta property="og:image:type" content="image/jpeg">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
@@ -202,7 +203,7 @@ function head({ title, description, path: p, index, preload }) {
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${esc(typo(title))}">`,
     `<meta name="twitter:description" content="${esc(typo(description))}">`,
-    `<meta name="twitter:image" content="${SITE}/og-image.jpg">`,
+    `<meta name="twitter:image" content="${sharingImage}">`,
     `<meta name="twitter:image:alt" content="${esc(typo(ogAlt))}">`,
     '<meta name="rating" content="general">',
     '<meta name="mobile-web-app-capable" content="yes">',
@@ -475,7 +476,7 @@ const graph = [
   {
     '@type': 'Restaurant', '@id': `${SITE}/#business`, name: config.legalName, legalName: config.legalName, alternateName: [config.name, 'Zaria Suya'],
     identifier: { '@type': 'PropertyValue', propertyID: 'CAC RC number', value: config.rcNumber },
-    url: `${SITE}/`, image: [`${SITE}/og-image.jpg`], logo: `${SITE}/icon-512.png`, slogan: C['hero.h1'], description: deck.meta.Home.description,
+    url: `${SITE}/`, image: [sharingImage], logo: `${SITE}/icon-512.png`, slogan: C['hero.h1'], description: deck.meta.Home.description,
     telephone: tel, email: config.email, servesCuisine: cuisine, priceRange, currenciesAccepted: 'NGN',
     knowsAbout: ['Suya', 'Kilishi', 'Dambun nama', 'Grilled chicken', 'Grilled fish', 'Nigerian street food'],
     hasMenu: { '@id': `${SITE}/#menu-schema` }, areaServed,
@@ -498,7 +499,7 @@ const graph = [
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: config.name, inLanguage: 'en-NG', publisher: { '@id': `${SITE}/#business` } },
   {
     '@type': 'WebPage', '@id': `${SITE}/#webpage`, url: `${SITE}/`, name: deck.meta.Home.title, description: deck.meta.Home.description, inLanguage: 'en-NG',
-    isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#business` }, primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-image.jpg`, width: 1200, height: 630 },
+    isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#business` }, primaryImageOfPage: { '@type': 'ImageObject', url: sharingImage, width: 1200, height: 630 },
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#hero-title', '.hero__support', '#faq'] }
   },
   { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
