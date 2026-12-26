@@ -7,6 +7,8 @@ ErrorDocument 404 /404.html
 <IfModule mod_mime.c>
   AddType image/avif .avif
   AddType application/manifest+json .webmanifest
+  AddType application/xml .xml
+  AddType text/plain .txt
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -30,6 +32,12 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Serve real files, especially XML and text search files, instead of routing them through a catch-all.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteCond %{REQUEST_URI} \.(xml|txt)$ [NC]
+  RewriteRule ^ - [L]
   # Search and typing variants (src/data/seo.json): /kilichi, /contact-us, /Menu and so on go to the right part of the page
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

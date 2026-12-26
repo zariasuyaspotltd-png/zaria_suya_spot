@@ -544,7 +544,7 @@ for (const [file, html] of Object.entries(pages)) {
 if (LOCAL) fs.writeFileSync(path.join(root, 'index.html'), localise(pages['index.html'], 'preview/'));
 
 /* ---------- Static files ---------- */
-for (const f of ['favicon.ico', 'icon-48.png', 'icon-96.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'og-image.jpg', 'og-image-square.jpg']) {
+for (const f of ['favicon.ico', 'icon-48.png', 'icon-96.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'og-image.jpg', 'og-image-square.jpg', 'sitemap.xml', 'robots.txt']) {
   fs.copyFileSync(path.join(root, 'public', f), path.join(dist, f));
 }
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), JSON.stringify({
@@ -556,37 +556,9 @@ fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), JSON.stringify({
     { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
   ]
 }, null, 2) + '\n');
-const today = new Date().toISOString().slice(0, 10);
-const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const imageEntries = [
-  ...media.menu.map((m) => ({ file: (m.set.jpg.find((x) => x.width === 540) || m.set.jpg[m.set.jpg.length - 1]).file, title: m.alt })),
-  ...media.gallery.map((m) => ({ file: m.set.jpg[m.set.jpg.length - 1].file, title: m.alt })),
-  ...media.side.map((m) => ({ file: m.set.jpg[m.set.jpg.length - 1].file, title: m.alt }))
-].map((i) => `    <image:image><image:loc>${SITE}/preview${asset(i.file)}</image:loc><image:title>${xml(i.title)}</image:title></image:image>`).join('\n');
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>${SITE}/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="${SITE}/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>
-${imageEntries}
-  </url>
-  <url>
-    <loc>${SITE}/privacy/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-</urlset>
-`);
-const aiCrawlers = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended'];
-fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /thanks/\n\n# Search and answer engines are welcome to read the public pages. llms.txt summarises them.\n${aiCrawlers.map((u) => `User-agent: ${u}`).join('\n')}\nAllow: /\nDisallow: /thanks/\n\nSitemap: ${SITE}/sitemap.xml\n`);
-
 // llms.txt: a plain summary for AI answer engines, written from the same data as the page
 const plainText = (t) => String(t).replace(/\u00A0/g, ' ');
+const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, 'llms.txt'), plainText(`# ${config.legalName}
 
 > Suya restaurant in Zaria, Kaduna State, Nigeria. Suya, kilishi, dambun nama, grilled chicken, grilled fish and tea. ${C['hero.support']} ${C['hero.rc']}.
@@ -633,6 +605,8 @@ ErrorDocument 404 /404.html
 <IfModule mod_mime.c>
   AddType image/avif .avif
   AddType application/manifest+json .webmanifest
+  AddType application/xml .xml
+  AddType text/plain .txt
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -652,6 +626,12 @@ ${hdr.join('\n')}
 <IfModule mod_rewrite.c>
   RewriteEngine On
 ${PROD ? `  RewriteCond %{HTTPS} off [OR]\n  RewriteCond %{HTTP_HOST} !^${host}$ [NC]\n  RewriteRule ^ ${SITE}%{REQUEST_URI} [L,R=301]\n` : ''}
+  # Serve real files, especially XML and text search files, instead of routing them through a catch-all.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteCond %{REQUEST_URI} \\.(xml|txt)$ [NC]
+  RewriteRule ^ - [L]
   # Search and typing variants (src/data/seo.json): /kilichi, /contact-us, /Menu and so on go to the right part of the page
 ${apacheRules()}
 </IfModule>
