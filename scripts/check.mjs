@@ -47,9 +47,9 @@ for (const f of pages) {
   for (const n of ['twitter:card', 'twitter:title', 'twitter:image', 'twitter:image:alt']) ok(h.includes(`name="${n}"`), `${f}: missing ${n}`);
   const indexable = f !== '404.html' && f !== 'thanks/index.html';
   if (indexable) ok(/<link rel="canonical" href="[^"]+">/.test(h), `${f}: canonical missing`);
-  else ok(!/rel="canonical"/.test(h), `${f}: noindex page must not carry a canonical`);
+  else ok(!/rel="canonical"/.test(h), `${f}: page must not carry a canonical`);
   if (PROD && f !== '404.html' && f !== 'thanks/index.html') ok(indexable, `${f}: must be indexable in production`);
-  if (!PROD) ok(/content="noindex, nofollow"/.test(h), `${f}: staging page must be noindex`);
+  ok(/content="index, follow(?:, max-image-preview:large, max-snippet:-1, max-video-preview:-1)?"/.test(h), `${f}: page must use index, follow robots`);
   ok((h.match(/<h1[ >]/g) || []).length === 1, `${f}: needs exactly one h1`);
   ok(!/<style[ >]|\sstyle="|\son[a-z]+="|<script(?![^>]*\ssrc=)(?![^>]*application\/ld\+json)/.test(h), `${f}: inline style or script found`);
   ok(!h.includes('{{'), `${f}: unresolved template marker`);
@@ -168,7 +168,7 @@ ok(seo.redirects.every((r) => ht0.includes(`RewriteRule ${r.pattern} ${r.to} [NC
 const llms = read('llms.txt');
 ok(llms.startsWith('# Zaria Suya Spot Ltd') && llms.includes('RC No. 1391865') && llms.includes('0814 605 1704') && llms.includes('Aifass Motel') && llms.includes('ITN Mosque') && llms.includes('Steak Suya: \u20A61,000 per stick'), 'llms.txt: facts, both locations and prices');
 const robots0 = read('robots.txt');
-ok(PROD ? /GPTBot/.test(robots0) && /ClaudeBot/.test(robots0) && /PerplexityBot/.test(robots0) && /Google-Extended/.test(robots0) && /Sitemap: https:/.test(robots0) : /Disallow: \//.test(robots0), 'robots.txt: answer-engine crawlers (production) or blocked (staging)');
+ok(/Allow: \//.test(robots0) && /GPTBot/.test(robots0) && /ClaudeBot/.test(robots0) && /PerplexityBot/.test(robots0) && /Google-Extended/.test(robots0) && /Sitemap: https:/.test(robots0), 'robots.txt: crawling and answer-engine crawlers');
 const sitemap = read('sitemap.xml');
 ok(/xmlns:image=/.test(sitemap) && /xmlns:xhtml=/.test(sitemap) && (sitemap.match(/<image:image>/g) || []).length >= 14 && /hreflang="en-NG"/.test(sitemap) && /<priority>1\.0<\/priority>/.test(sitemap), 'sitemap: image entries, hreflang and priority');
 for (const m of sitemap.matchAll(/<image:loc>[^<]+(\/assets\/[^<]+)<\/image:loc>/g)) ok(exists(m[1]), `sitemap image missing: ${m[1]}`);
@@ -219,11 +219,11 @@ for (const i of mani.icons) ok(exists(i.src), `manifest icon ${i.src}`);
 const sm = read('sitemap.xml');
 ok(/<loc>[^<]+\/<\/loc>/.test(sm) && /\/privacy\//.test(sm) && !/thanks|404/.test(sm), 'sitemap content');
 const robots = read('robots.txt');
-ok(PROD ? /Sitemap: https:\/\//.test(robots) && !/Disallow: \/\n/.test(robots) : /Disallow: \/\n?$/.test(robots), 'robots.txt for this environment');
+ok(/Sitemap: https:\/\/[^/]+\/sitemap\.xml/.test(robots) && /Allow: \//.test(robots) && !/^Disallow: \/$/m.test(robots), 'robots.txt allows crawling');
 const ht = read('.htaccess');
 ok(ht.includes(`"${CSP}"`), '.htaccess: CSP');
 ok(/ErrorDocument 404 \/404\.html/.test(ht) && /immutable/.test(ht) && /must-revalidate/.test(ht), '.htaccess: 404 or cache rules');
-ok(PROD ? /Strict-Transport-Security/.test(ht) && /RewriteRule/.test(ht) && !/X-Robots-Tag/.test(ht) : /X-Robots-Tag "noindex, nofollow"/.test(ht) && !/Strict-Transport/.test(ht), '.htaccess: environment rules');
+ok(PROD ? /Strict-Transport-Security/.test(ht) && /RewriteRule/.test(ht) && !/X-Robots-Tag/.test(ht) : /X-Robots-Tag "index, follow"/.test(ht) && !/Strict-Transport/.test(ht), '.htaccess: environment rules');
 ok(files.filter((f) => /\.(avif|webp|jpg)$/.test(f) && f.startsWith('assets/')).every((f) => /\.[0-9a-f]{8}\.(avif|webp|jpg)$/.test(f)), 'unhashed image in assets');
 
 // First-load budget: html + css + js + Archivo + hero slide 1 AVIF (1920 or portrait 1080)

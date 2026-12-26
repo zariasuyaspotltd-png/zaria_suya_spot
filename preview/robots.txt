@@ -1,2 +1,19 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /thanks/
+
+# Search and answer engines are welcome to read the public pages. llms.txt summarises them.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /thanks/
+
+Sitemap: https://zariasuyaspot.com/sitemap.xml

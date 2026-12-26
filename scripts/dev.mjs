@@ -1,5 +1,5 @@
 // Local server: builds a staging site, serves dist/ with the production security headers, rebuilds on change.
-// Usage: node scripts/dev.mjs [--port=4173] [--no-build] [--production]   (--production serves like the live site: no noindex header)
+// Usage: node scripts/dev.mjs [--port=4173] [--no-build] [--production]
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,7 +45,7 @@ http.createServer((req, res) => {
   const type = TYPES[path.extname(send)] || 'application/octet-stream';
   res.writeHead(status, {
     ...SECURITY,
-    ...(process.argv.includes('--production') ? {} : { 'X-Robots-Tag': 'noindex, nofollow' }),
+    'X-Robots-Tag': 'index, follow',
     'Content-Type': type,
     'Cache-Control': HASHED.test(send) ? IMMUTABLE : REVALIDATE
   });

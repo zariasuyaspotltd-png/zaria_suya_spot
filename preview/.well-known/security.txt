@@ -1,4 +1,4 @@
 Contact: mailto:zariasuyaspotltd@gmail.com
-Expires: 2027-12-25T12:07:19.000Z
+Expires: 2027-12-26T10:58:56.000Z
 Preferred-Languages: en
 Canonical: https://zariasuyaspot.com/.well-known/security.txt
